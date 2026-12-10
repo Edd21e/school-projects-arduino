@@ -1,0 +1,853 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<export xmlns="http://de.fhg.iais.roberta.blockly">
+  <program>
+    <block_set xmlns="http://de.fhg.iais.roberta.blockly" robottype="arduino" xmlversion="3.1" description="" tags="">
+      <instance x="226" y="50">
+        <block id="fix_3000" type="robControls_start_ardu" intask="true" deletable="false">
+          <mutation declare="true"/>
+          <field name="DEBUG"/>
+          <statement name="ST">
+            <block id="fix_3001" type="robGlobalVariables_declare" intask="true">
+              <mutation next="true" declaration_type="Number"/>
+              <field name="VAR">leben</field>
+              <field name="TYPE">Number</field>
+              <value name="VALUE">
+                <block id="fix_3002" type="math_number" intask="true">
+                  <field name="NUM">3</field>
+                </block>
+              </value>
+            </block>
+            <block id="fix_3003" type="robGlobalVariables_declare" intask="true">
+              <mutation next="true" declaration_type="Number"/>
+              <field name="VAR">spielAktiv</field>
+              <field name="TYPE">Number</field>
+              <value name="VALUE">
+                <block id="fix_3004" type="math_number" intask="true">
+                  <field name="NUM">0</field>
+                </block>
+              </value>
+            </block>
+            <block id="fix_3005" type="robGlobalVariables_declare" intask="true">
+              <mutation next="true" declaration_type="Number"/>
+              <field name="VAR">tasteAlt</field>
+              <field name="TYPE">Number</field>
+              <value name="VALUE">
+                <block id="fix_3006" type="math_number" intask="true">
+                  <field name="NUM">0</field>
+                </block>
+              </value>
+            </block>
+            <block id="fix_3007" type="robGlobalVariables_declare" intask="true">
+              <mutation next="false" declaration_type="Number"/>
+              <field name="VAR">bereitGezeigt</field>
+              <field name="TYPE">Number</field>
+              <value name="VALUE">
+                <block id="fix_3008" type="math_number" intask="true">
+                  <field name="NUM">0</field>
+                </block>
+              </value>
+            </block>
+          </statement>
+        </block>
+        <block id="fix_3009" type="robControls_loopForever_ardu" intask="true" deletable="false" movable="false">
+          <statement name="DO">
+            <block id="one_fun_call_spielLogik" type="procedures_callnoreturn" intask="true"><mutation name="spielLogik"/></block></statement>
+        </block>
+      </instance>
+    <instance x="1000" y="70"><block id="one_fun_definition_spielLogik" type="procedures_defnoreturn" intask="true"><mutation/><field name="NAME">spielLogik</field><statement name="STACK"><block id="fix_3031" type="robControls_ifElse" intask="true">
+              <mutation else="0"/>
+              <repetitions>
+                <value name="IF0">
+                  <block id="fix_3012" type="logic_compare" intask="true">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block id="fix_3010" type="variables_get" intask="true">
+                        <mutation datatype="Number"/>
+                        <field name="VAR">bereitGezeigt</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block id="fix_3011" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block id="fix_3013" type="robActions_display_clear_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                  </block>
+                  <block id="fix_3014" type="robActions_display_text_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                    <value name="OUT">
+                      <block id="fix_3015" type="text" intask="true">
+                        <field name="TEXT">DER HEISSE DRAHT</field>
+                      </block>
+                    </value>
+                    <value name="COL">
+                      <block id="fix_3016" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <value name="ROW">
+                      <block id="fix_3017" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3018" type="robActions_display_text_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                    <value name="OUT">
+                      <block id="fix_3019" type="text" intask="true">
+                        <field name="TEXT">Start: Taste D9</field>
+                      </block>
+                    </value>
+                    <value name="COL">
+                      <block id="fix_3020" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <value name="ROW">
+                      <block id="fix_3021" type="math_number" intask="true">
+                        <field name="NUM">14</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3022" type="robActions_display_text_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                    <value name="OUT">
+                      <block id="fix_3023" type="text" intask="true">
+                        <field name="TEXT">Zeit: 10 Sekunden</field>
+                      </block>
+                    </value>
+                    <value name="COL">
+                      <block id="fix_3024" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <value name="ROW">
+                      <block id="fix_3025" type="math_number" intask="true">
+                        <field name="NUM">28</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3027" type="variables_set" intask="true">
+                    <mutation datatype="Number"/>
+                    <field name="VAR">bereitGezeigt</field>
+                    <value name="VALUE">
+                      <block id="fix_3026" type="math_number" intask="true">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3028" type="actions_led" intask="true">
+                    <field name="ACTORPORT">red</field>
+                    <field name="MODE">OFF</field>
+                  </block>
+                  <block id="fix_3029" type="actions_led" intask="true">
+                    <field name="ACTORPORT">yellow</field>
+                    <field name="MODE">OFF</field>
+                  </block>
+                  <block id="fix_3030" type="actions_led" intask="true">
+                    <field name="ACTORPORT">green</field>
+                    <field name="MODE">OFF</field>
+                  </block>
+                </statement>
+              </repetitions>
+            </block>
+            <block id="fix_3121" type="robControls_ifElse" intask="true">
+              <mutation else="0"/>
+              <repetitions>
+                <value name="IF0">
+                  <block id="fix_3118" type="logic_operation" intask="true">
+                    <field name="OP">AND</field>
+                    <value name="A">
+                      <block id="fix_3114" type="robSensors_key_getSample" intask="true">
+                        <mutation mode="PRESSED"/>
+                        <field name="MODE">PRESSED</field>
+                        <field name="SENSORPORT">button</field>
+                        <field name="SLOT"/>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block id="fix_3117" type="logic_compare" intask="true">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block id="fix_3115" type="variables_get" intask="true">
+                            <mutation datatype="Number"/>
+                            <field name="VAR">tasteAlt</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block id="fix_3116" type="math_number" intask="true">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block id="fix_3120" type="variables_set" intask="true">
+                    <mutation datatype="Number"/>
+                    <field name="VAR">tasteAlt</field>
+                    <value name="VALUE">
+                      <block id="fix_3119" type="math_number" intask="true">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3111" type="robControls_ifElse" intask="true">
+                    <mutation else="1"/>
+                    <repetitions>
+                      <value name="IF0">
+                        <block id="fix_3106" type="logic_compare" intask="true">
+                          <field name="OP">EQ</field>
+                          <value name="A">
+                            <block id="fix_3104" type="variables_get" intask="true">
+                              <mutation datatype="Number"/>
+                              <field name="VAR">spielAktiv</field>
+                            </block>
+                          </value>
+                          <value name="B">
+                            <block id="fix_3105" type="math_number" intask="true">
+                              <field name="NUM">0</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block id="fix_3033" type="variables_set" intask="true">
+                          <mutation datatype="Number"/>
+                          <field name="VAR">leben</field>
+                          <value name="VALUE">
+                            <block id="fix_3032" type="math_number" intask="true">
+                              <field name="NUM">3</field>
+                            </block>
+                          </value>
+                        </block>
+                        <block id="fix_3034" type="robSensors_timer_reset" intask="true">
+                          <field name="SENSORPORT">1</field>
+                        </block>
+                        <block id="fix_3036" type="variables_set" intask="true">
+                          <mutation datatype="Number"/>
+                          <field name="VAR">spielAktiv</field>
+                          <value name="VALUE">
+                            <block id="fix_3035" type="math_number" intask="true">
+                              <field name="NUM">1</field>
+                            </block>
+                          </value>
+                        </block>
+                        <block id="fix_3037" type="actions_led" intask="true">
+                          <field name="ACTORPORT">red</field>
+                          <field name="MODE">OFF</field>
+                        </block>
+                        <block id="fix_3038" type="actions_led" intask="true">
+                          <field name="ACTORPORT">yellow</field>
+                          <field name="MODE">OFF</field>
+                        </block>
+                        <block id="fix_3039" type="actions_led" intask="true">
+                          <field name="ACTORPORT">green</field>
+                          <field name="MODE">ON</field>
+                        </block>
+                        <block id="fix_3040" type="robActions_display_clear_oledssd1306i2c" intask="true">
+                          <field name="ACTORPORT">monitor</field>
+                        </block>
+                        <block id="fix_3041" type="robActions_display_text_oledssd1306i2c" intask="true">
+                          <field name="ACTORPORT">monitor</field>
+                          <value name="OUT">
+                            <block id="fix_3042" type="text" intask="true">
+                              <field name="TEXT">SPIEL GESTARTET</field>
+                            </block>
+                          </value>
+                          <value name="COL">
+                            <block id="fix_3043" type="math_number" intask="true">
+                              <field name="NUM">0</field>
+                            </block>
+                          </value>
+                          <value name="ROW">
+                            <block id="fix_3044" type="math_number" intask="true">
+                              <field name="NUM">0</field>
+                            </block>
+                          </value>
+                        </block>
+                        <block id="fix_3045" type="robActions_display_text_oledssd1306i2c" intask="true">
+                          <field name="ACTORPORT">monitor</field>
+                          <value name="OUT">
+                            <block id="fix_3046" type="text" intask="true">
+                              <field name="TEXT">10 Sekunden</field>
+                            </block>
+                          </value>
+                          <value name="COL">
+                            <block id="fix_3047" type="math_number" intask="true">
+                              <field name="NUM">0</field>
+                            </block>
+                          </value>
+                          <value name="ROW">
+                            <block id="fix_3048" type="math_number" intask="true">
+                              <field name="NUM">14</field>
+                            </block>
+                          </value>
+                        </block>
+                        <block id="fix_3049" type="robActions_display_text_oledssd1306i2c" intask="true">
+                          <field name="ACTORPORT">monitor</field>
+                          <value name="OUT">
+                            <block id="fix_3050" type="text" intask="true">
+                              <field name="TEXT">Leben:</field>
+                            </block>
+                          </value>
+                          <value name="COL">
+                            <block id="fix_3051" type="math_number" intask="true">
+                              <field name="NUM">0</field>
+                            </block>
+                          </value>
+                          <value name="ROW">
+                            <block id="fix_3052" type="math_number" intask="true">
+                              <field name="NUM">28</field>
+                            </block>
+                          </value>
+                        </block>
+                        <block id="fix_3054" type="robActions_display_text_oledssd1306i2c" intask="true">
+                          <field name="ACTORPORT">monitor</field>
+                          <value name="OUT">
+                            <block id="fix_3053" type="variables_get" intask="true">
+                              <mutation datatype="Number"/>
+                              <field name="VAR">leben</field>
+                            </block>
+                          </value>
+                          <value name="COL">
+                            <block id="fix_3055" type="math_number" intask="true">
+                              <field name="NUM">65</field>
+                            </block>
+                          </value>
+                          <value name="ROW">
+                            <block id="fix_3056" type="math_number" intask="true">
+                              <field name="NUM">28</field>
+                            </block>
+                          </value>
+                        </block>
+                      </statement>
+                      <statement name="ELSE">
+                        <block id="fix_3110" type="robControls_ifElse" intask="true">
+                          <mutation else="0"/>
+                          <repetitions>
+                            <value name="IF0">
+                              <block id="fix_3109" type="logic_compare" intask="true">
+                                <field name="OP">LT</field>
+                                <value name="A">
+                                  <block id="fix_3107" type="robSensors_timer_getSample" intask="true">
+                                    <mutation mode="VALUE"/>
+                                    <field name="MODE">VALUE</field>
+                                    <field name="SENSORPORT">1</field>
+                                    <field name="SLOT"/>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block id="fix_3108" type="math_number" intask="true">
+                                    <field name="NUM">10000</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block id="fix_3081" type="variables_set" intask="true">
+                                <mutation datatype="Number"/>
+                                <field name="VAR">leben</field>
+                                <value name="VALUE">
+                                  <block id="fix_3080" type="math_arithmetic" intask="true">
+                                    <field name="OP">MINUS</field>
+                                    <value name="A">
+                                      <block id="fix_3078" type="variables_get" intask="true">
+                                        <mutation datatype="Number"/>
+                                        <field name="VAR">leben</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block id="fix_3079" type="math_number" intask="true">
+                                        <field name="NUM">1</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                              <block id="fix_3082" type="actions_led" intask="true">
+                                <field name="ACTORPORT">yellow</field>
+                                <field name="MODE">ON</field>
+                              </block>
+                              <block id="fix_3083" type="robActions_play_tone" intask="true">
+                                <field name="ACTORPORT">S</field>
+                                <value name="FREQUENCE">
+                                  <block id="fix_3084" type="math_number" intask="true">
+                                    <field name="NUM">2300</field>
+                                  </block>
+                                </value>
+                                <value name="DURATION">
+                                  <block id="fix_3085" type="math_number" intask="true">
+                                    <field name="NUM">145</field>
+                                  </block>
+                                </value>
+                              </block>
+                              <block id="fix_3086" type="actions_led" intask="true">
+                                <field name="ACTORPORT">yellow</field>
+                                <field name="MODE">OFF</field>
+                              </block>
+                              <block id="fix_3087" type="robActions_display_clear_oledssd1306i2c" intask="true">
+                                <field name="ACTORPORT">monitor</field>
+                              </block>
+                              <block id="fix_3088" type="robActions_display_text_oledssd1306i2c" intask="true">
+                                <field name="ACTORPORT">monitor</field>
+                                <value name="OUT">
+                                  <block id="fix_3089" type="text" intask="true">
+                                    <field name="TEXT">FEHLER!</field>
+                                  </block>
+                                </value>
+                                <value name="COL">
+                                  <block id="fix_3090" type="math_number" intask="true">
+                                    <field name="NUM">0</field>
+                                  </block>
+                                </value>
+                                <value name="ROW">
+                                  <block id="fix_3091" type="math_number" intask="true">
+                                    <field name="NUM">0</field>
+                                  </block>
+                                </value>
+                              </block>
+                              <block id="fix_3092" type="robActions_display_text_oledssd1306i2c" intask="true">
+                                <field name="ACTORPORT">monitor</field>
+                                <value name="OUT">
+                                  <block id="fix_3093" type="text" intask="true">
+                                    <field name="TEXT">Leben:</field>
+                                  </block>
+                                </value>
+                                <value name="COL">
+                                  <block id="fix_3094" type="math_number" intask="true">
+                                    <field name="NUM">0</field>
+                                  </block>
+                                </value>
+                                <value name="ROW">
+                                  <block id="fix_3095" type="math_number" intask="true">
+                                    <field name="NUM">15</field>
+                                  </block>
+                                </value>
+                              </block>
+                              <block id="fix_3097" type="robActions_display_text_oledssd1306i2c" intask="true">
+                                <field name="ACTORPORT">monitor</field>
+                                <value name="OUT">
+                                  <block id="fix_3096" type="variables_get" intask="true">
+                                    <mutation datatype="Number"/>
+                                    <field name="VAR">leben</field>
+                                  </block>
+                                </value>
+                                <value name="COL">
+                                  <block id="fix_3098" type="math_number" intask="true">
+                                    <field name="NUM">65</field>
+                                  </block>
+                                </value>
+                                <value name="ROW">
+                                  <block id="fix_3099" type="math_number" intask="true">
+                                    <field name="NUM">15</field>
+                                  </block>
+                                </value>
+                              </block>
+                              <block id="fix_3103" type="robControls_ifElse" intask="true">
+                                <mutation else="0"/>
+                                <repetitions>
+                                  <value name="IF0">
+                                    <block id="fix_3102" type="logic_compare" intask="true">
+                                      <field name="OP">LTE</field>
+                                      <value name="A">
+                                        <block id="fix_3100" type="variables_get" intask="true">
+                                          <mutation datatype="Number"/>
+                                          <field name="VAR">leben</field>
+                                        </block>
+                                      </value>
+                                      <value name="B">
+                                        <block id="fix_3101" type="math_number" intask="true">
+                                          <field name="NUM">0</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </value>
+                                  <statement name="DO0">
+                                    <block id="fix_3058" type="variables_set" intask="true">
+                                      <mutation datatype="Number"/>
+                                      <field name="VAR">spielAktiv</field>
+                                      <value name="VALUE">
+                                        <block id="fix_3057" type="math_number" intask="true">
+                                          <field name="NUM">0</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                    <block id="fix_3059" type="actions_led" intask="true">
+                                      <field name="ACTORPORT">green</field>
+                                      <field name="MODE">OFF</field>
+                                    </block>
+                                    <block id="fix_3060" type="actions_led" intask="true">
+                                      <field name="ACTORPORT">yellow</field>
+                                      <field name="MODE">OFF</field>
+                                    </block>
+                                    <block id="fix_3061" type="actions_led" intask="true">
+                                      <field name="ACTORPORT">red</field>
+                                      <field name="MODE">ON</field>
+                                    </block>
+                                    <block id="fix_3062" type="robActions_display_clear_oledssd1306i2c" intask="true">
+                                      <field name="ACTORPORT">monitor</field>
+                                    </block>
+                                    <block id="fix_3063" type="robActions_display_text_oledssd1306i2c" intask="true">
+                                      <field name="ACTORPORT">monitor</field>
+                                      <value name="OUT">
+                                        <block id="fix_3064" type="text" intask="true">
+                                          <field name="TEXT">GAME OVER</field>
+                                        </block>
+                                      </value>
+                                      <value name="COL">
+                                        <block id="fix_3065" type="math_number" intask="true">
+                                          <field name="NUM">0</field>
+                                        </block>
+                                      </value>
+                                      <value name="ROW">
+                                        <block id="fix_3066" type="math_number" intask="true">
+                                          <field name="NUM">0</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                    <block id="fix_3067" type="robActions_display_text_oledssd1306i2c" intask="true">
+                                      <field name="ACTORPORT">monitor</field>
+                                      <value name="OUT">
+                                        <block id="fix_3068" type="text" intask="true">
+                                          <field name="TEXT">3 Fehler</field>
+                                        </block>
+                                      </value>
+                                      <value name="COL">
+                                        <block id="fix_3069" type="math_number" intask="true">
+                                          <field name="NUM">0</field>
+                                        </block>
+                                      </value>
+                                      <value name="ROW">
+                                        <block id="fix_3070" type="math_number" intask="true">
+                                          <field name="NUM">15</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                    <block id="fix_3071" type="robActions_display_text_oledssd1306i2c" intask="true">
+                                      <field name="ACTORPORT">monitor</field>
+                                      <value name="OUT">
+                                        <block id="fix_3072" type="text" intask="true">
+                                          <field name="TEXT">Taste = Neustart</field>
+                                        </block>
+                                      </value>
+                                      <value name="COL">
+                                        <block id="fix_3073" type="math_number" intask="true">
+                                          <field name="NUM">0</field>
+                                        </block>
+                                      </value>
+                                      <value name="ROW">
+                                        <block id="fix_3074" type="math_number" intask="true">
+                                          <field name="NUM">30</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                    <block id="fix_3075" type="robActions_play_tone" intask="true">
+                                      <field name="ACTORPORT">S</field>
+                                      <value name="FREQUENCE">
+                                        <block id="fix_3076" type="math_number" intask="true">
+                                          <field name="NUM">180</field>
+                                        </block>
+                                      </value>
+                                      <value name="DURATION">
+                                        <block id="fix_3077" type="math_number" intask="true">
+                                          <field name="NUM">580</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </statement>
+                                </repetitions>
+                              </block>
+                            </statement>
+                          </repetitions>
+                        </block>
+                      </statement>
+                    </repetitions>
+                  </block>
+                  <block id="fix_3112" type="robControls_wait_time" intask="true">
+                    <value name="WAIT">
+                      <block id="fix_3113" type="math_number" intask="true">
+                        <field name="NUM">55</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+              </repetitions>
+            </block>
+            <block id="fix_3126" type="robControls_ifElse" intask="true">
+              <mutation else="0"/>
+              <repetitions>
+                <value name="IF0">
+                  <block id="fix_3123" type="logic_negate" intask="true">
+                    <value name="BOOL">
+                      <block id="fix_3122" type="robSensors_key_getSample" intask="true">
+                        <mutation mode="PRESSED"/>
+                        <field name="MODE">PRESSED</field>
+                        <field name="SENSORPORT">button</field>
+                        <field name="SLOT"/>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block id="fix_3125" type="variables_set" intask="true">
+                    <mutation datatype="Number"/>
+                    <field name="VAR">tasteAlt</field>
+                    <value name="VALUE">
+                      <block id="fix_3124" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+              </repetitions>
+            </block>
+            <block id="fix_3168" type="robControls_ifElse" intask="true">
+              <mutation else="0"/>
+              <repetitions>
+                <value name="IF0">
+                  <block id="fix_3167" type="logic_operation" intask="true">
+                    <field name="OP">AND</field>
+                    <value name="A">
+                      <block id="fix_3163" type="logic_compare" intask="true">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block id="fix_3161" type="variables_get" intask="true">
+                            <mutation datatype="Number"/>
+                            <field name="VAR">spielAktiv</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block id="fix_3162" type="math_number" intask="true">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block id="fix_3166" type="logic_compare" intask="true">
+                        <field name="OP">GTE</field>
+                        <value name="A">
+                          <block id="fix_3164" type="robSensors_timer_getSample" intask="true">
+                            <mutation mode="VALUE"/>
+                            <field name="MODE">VALUE</field>
+                            <field name="SENSORPORT">1</field>
+                            <field name="SLOT"/>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block id="fix_3165" type="math_number" intask="true">
+                            <field name="NUM">10000</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block id="fix_3128" type="variables_set" intask="true">
+                    <mutation datatype="Number"/>
+                    <field name="VAR">spielAktiv</field>
+                    <value name="VALUE">
+                      <block id="fix_3127" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3129" type="actions_led" intask="true">
+                    <field name="ACTORPORT">red</field>
+                    <field name="MODE">OFF</field>
+                  </block>
+                  <block id="fix_3130" type="actions_led" intask="true">
+                    <field name="ACTORPORT">yellow</field>
+                    <field name="MODE">OFF</field>
+                  </block>
+                  <block id="fix_3131" type="actions_led" intask="true">
+                    <field name="ACTORPORT">green</field>
+                    <field name="MODE">ON</field>
+                  </block>
+                  <block id="fix_3132" type="robActions_display_clear_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                  </block>
+                  <block id="fix_3133" type="robActions_display_text_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                    <value name="OUT">
+                      <block id="fix_3134" type="text" intask="true">
+                        <field name="TEXT">GEWONNEN!</field>
+                      </block>
+                    </value>
+                    <value name="COL">
+                      <block id="fix_3135" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <value name="ROW">
+                      <block id="fix_3136" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3137" type="robActions_display_text_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                    <value name="OUT">
+                      <block id="fix_3138" type="text" intask="true">
+                        <field name="TEXT">10 Sek ueberlebt</field>
+                      </block>
+                    </value>
+                    <value name="COL">
+                      <block id="fix_3139" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <value name="ROW">
+                      <block id="fix_3140" type="math_number" intask="true">
+                        <field name="NUM">14</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3141" type="robActions_display_text_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                    <value name="OUT">
+                      <block id="fix_3142" type="text" intask="true">
+                        <field name="TEXT">Leben:</field>
+                      </block>
+                    </value>
+                    <value name="COL">
+                      <block id="fix_3143" type="math_number" intask="true">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <value name="ROW">
+                      <block id="fix_3144" type="math_number" intask="true">
+                        <field name="NUM">28</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3146" type="robActions_display_text_oledssd1306i2c" intask="true">
+                    <field name="ACTORPORT">monitor</field>
+                    <value name="OUT">
+                      <block id="fix_3145" type="variables_get" intask="true">
+                        <mutation datatype="Number"/>
+                        <field name="VAR">leben</field>
+                      </block>
+                    </value>
+                    <value name="COL">
+                      <block id="fix_3147" type="math_number" intask="true">
+                        <field name="NUM">65</field>
+                      </block>
+                    </value>
+                    <value name="ROW">
+                      <block id="fix_3148" type="math_number" intask="true">
+                        <field name="NUM">28</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3149" type="robActions_play_tone" intask="true">
+                    <field name="ACTORPORT">S</field>
+                    <value name="FREQUENCE">
+                      <block id="fix_3150" type="math_number" intask="true">
+                        <field name="NUM">523</field>
+                      </block>
+                    </value>
+                    <value name="DURATION">
+                      <block id="fix_3151" type="math_number" intask="true">
+                        <field name="NUM">120</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3152" type="robActions_play_tone" intask="true">
+                    <field name="ACTORPORT">S</field>
+                    <value name="FREQUENCE">
+                      <block id="fix_3153" type="math_number" intask="true">
+                        <field name="NUM">659</field>
+                      </block>
+                    </value>
+                    <value name="DURATION">
+                      <block id="fix_3154" type="math_number" intask="true">
+                        <field name="NUM">130</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3155" type="robActions_play_tone" intask="true">
+                    <field name="ACTORPORT">S</field>
+                    <value name="FREQUENCE">
+                      <block id="fix_3156" type="math_number" intask="true">
+                        <field name="NUM">784</field>
+                      </block>
+                    </value>
+                    <value name="DURATION">
+                      <block id="fix_3157" type="math_number" intask="true">
+                        <field name="NUM">150</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block id="fix_3158" type="robActions_play_tone" intask="true">
+                    <field name="ACTORPORT">S</field>
+                    <value name="FREQUENCE">
+                      <block id="fix_3159" type="math_number" intask="true">
+                        <field name="NUM">1047</field>
+                      </block>
+                    </value>
+                    <value name="DURATION">
+                      <block id="fix_3160" type="math_number" intask="true">
+                        <field name="NUM">370</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+              </repetitions>
+            </block>
+          </statement></block></instance></block_set>
+  </program>
+  <config><block_set xmlns="http://de.fhg.iais.roberta.blockly" robottype="arduino" xmlversion="3.1" description="" tags="">
+    <instance x="318" y="15">
+        <block type="robConf_led" id="LWz+-RnoY#RCccZWSikP" intask="true">
+            <field name="NAME">green</field>
+            <field name="INPUT">10</field>
+            <field name="GND">GND</field>
+        </block>
+    </instance>
+    <instance x="102" y="99">
+        <block type="robConf_led" id="1" intask="true">
+            <field name="NAME">red</field>
+            <field name="INPUT">12</field>
+            <field name="GND">GND</field>
+        </block>
+    </instance>
+    <instance x="531" y="99">
+        <block type="robConf_led" id="smM|`*tf~4p5umM~6/--" intask="true">
+            <field name="NAME">yellow</field>
+            <field name="INPUT">11</field>
+            <field name="GND">GND</field>
+        </block>
+    </instance>
+    <instance x="657" y="157">
+        <block type="robConf_key" id="R[}Z=JiBUs+gFcO3?L9Z" intask="true">
+            <field name="NAME">button</field>
+            <field name="PIN1">9</field>
+            <field name="VCC">5V</field>
+        </block>
+    </instance>
+    <instance x="250" y="250">
+        <block type="robConf_robot" id="robot" intask="false" deletable="false">
+            <field name="ROBOT">undefined</field>
+        </block>
+    </instance>
+    <instance x="94" y="414">
+        <block type="robConf_oledssd1306i2c" id="sr)@(lE^ogo]3pyrM{j(" intask="true">
+            <field name="NAME">monitor</field>
+            <field name="ADDRESS">0x3C</field>
+            <field name="GND">GND</field>
+            <field name="VCC">5V</field>
+            <field name="SDA">A4</field>
+            <field name="SCL">A5</field>
+        </block>
+    </instance>
+<instance x="665" y="385"><block id="speaker_D7" type="robConf_buzzer" intask="true"><field name="NAME">S</field><field name="+">7</field><field name="GND">GND</field></block></instance></block_set>
+</config>
+</export>
